@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Notes.Models"
+             x:Class="Notes.Views.NotePage"
+             Title="NotePage"
+             x:DataType="models:Notes">
+    <ContentPage.BackgroundColor>#1F1F1F</ContentPage.BackgroundColor>
+
+    <VerticalStackLayout Spacing="10" Margin="15">
+
+        <Border Stroke="Gray" StrokeThickness="1"
+                BackgroundColor="#2D2D2D" Margin="0, 10, 0, 10">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+
+            <Editor x:Name="TextEditor"
+                    Text="{Binding Text}" Placeholder="Write here to start your notes..." 
+                    PlaceholderColor="Gray"
+                    HeightRequest="300" 
+                    TextColor="White"
+                    BackgroundColor="Transparent" 
+                    Margin="10" />
+        </Border>
+
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Text="Save"
+                    Clicked="SaveButton_Clicked"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    CornerRadius="8" />
+            <Button Grid.Column="1"
+                    Text="Delete"
+                    Clicked="DeleteButton_Clicked"
+                    BackgroundColor="#F44336"
+                    TextColor="White"
+                    CornerRadius="8" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
